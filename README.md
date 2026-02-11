@@ -1,18 +1,124 @@
-## Getting Started
+🧩 Users Role Dispatcher (Java Study Project)
 
-Welcome to the VS Code Java world. Here is a guideline to help you get started to write Java code in Visual Studio Code.
+Projeto desenvolvido para praticar conceitos fundamentais de Programação Orientada a Objetos (POO) em Java, com foco em:
 
-## Folder Structure
+Herança
 
-The workspace contains two folders by default, where:
+Polimorfismo
 
-- `src`: the folder to maintain sources
-- `lib`: the folder to maintain dependencies
+sealed classes
 
-Meanwhile, the compiled output files will be generated in the `bin` folder by default.
+switch com pattern matching
 
-> If you want to customize the folder structure, open `.vscode/settings.json` and update the related settings there.
+Separação de responsabilidades
 
-## Dependency Management
+Organização por domínio (Finanças / Serviços Administrativos)
 
-The `JAVA PROJECTS` view allows you to manage your dependencies. More details can be found [here](https://github.com/microsoft/vscode-java-dependency#manage-dependencies).
+📚 Objetivo
+
+O objetivo deste projeto é simular um sistema simples com diferentes tipos de usuários dentro de uma empresa, onde cada tipo possui responsabilidades específicas.
+
+A estrutura foi pensada para:
+
+Centralizar comportamentos comuns em uma classe base (Users)
+
+Separar comportamentos exclusivos por tipo
+
+Utilizar switch com sealed class para realizar dispatch controlado
+
+Retornar mensagens confirmando execução correta das operações
+
+🏗 Estrutura do Projeto
+Model/
+ ├── Users.java
+ ├── Salesman.java
+ ├── Attendant.java
+ ├── Manager.java
+
+App.java
+
+👤 Hierarquia
+Users (sealed)
+
+Classe base comum contendo:
+
+Nome
+
+Email
+
+Senha
+
+Permissões
+
+Métodos globais (ex: alterar nome, alterar senha, etc.)
+
+Salesman
+
+Responsável por:
+
+makeSell(double value)
+
+Attendant
+
+Responsável por:
+
+receiveSales(double value)
+
+closeTheBill()
+
+Manager
+
+Responsável por:
+
+generateFinancialReports()
+
+🔁 Dispatcher por Domínio
+Finanças
+public static void finances(Users user, double value)
+
+
+Roteia por tipo:
+
+Salesman → realiza venda
+
+Attendant → recebe venda
+
+Outros → objeto inválido
+
+Serviços Administrativos
+public static void adminitratorServices(Users user)
+
+
+Roteia por tipo:
+
+Attendant → fecha caixa
+
+Manager → gera relatório
+
+Outros → objeto inválido
+
+⚙️ Tecnologias Utilizadas
+
+Java 21+
+
+sealed classes
+
+switch com pattern matching
+
+Estrutura orientada a objetos clássica
+
+🧠 Conceitos Praticados
+
+✔ Diferença entre herança e polimorfismo
+✔ Uso correto de sealed para hierarquia fechada
+✔ Quando usar switch vs polimorfismo
+✔ Separação de responsabilidades por setor
+✔ Controle de fluxo baseado em tipo
+
+
+GIT CLONE
+git clone https://github.com/FernandoS01/Manager-System-Basic---java-learning-.git
+
+
+
+
